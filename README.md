@@ -2,7 +2,7 @@
 
 原生 macOS 菜单栏壁纸工具。支持 macOS 14 及以上、Apple Silicon。
 
-[下载最新版](https://github.com/Rabithua/DayGhibli/releases/latest) · [发版流程](RELEASING.md) · [验证记录](docs/verification-0.5.0.md)
+[下载最新版](https://github.com/Rabithua/DayGhibli/releases/latest) · [发版流程](RELEASING.md) · [验证记录](docs/verification-0.7.0.md)
 
 ## 使用
 
@@ -62,7 +62,7 @@ swift test
 
 依赖 Sparkle 2.10.1，由 Swift Package Manager 锁定版本；许可见 [Sparkle-LICENSE.txt](Resources/Sparkle-LICENSE.txt)。签名私钥保存在本机钥匙串。
 
-35 项自动测试通过，完整升级链路已实测。[验证范围与结果](docs/verification-0.5.0.md)。
+39 项自动测试通过，完整升级链路已实测。[验证范围与结果](docs/verification-0.7.0.md)。
 
 ## 卸载
 
