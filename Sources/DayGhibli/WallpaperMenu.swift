@@ -28,6 +28,14 @@ struct WallpaperMenu: View {
                 }
                 .disabled(!model.canRevert || model.isBusy)
 
+                Button("保存壁纸到桌面") {
+                    let saved = model.saveCurrentToDesktop()
+                    if !saved.isEmpty {
+                        NSWorkspace.shared.activateFileViewerSelecting(saved)
+                    }
+                }
+                .disabled(model.isBusy || model.currentWallpaperSources.isEmpty)
+
                 if model.errorMessage != nil {
                     Button("查看错误…", action: showError)
                 }

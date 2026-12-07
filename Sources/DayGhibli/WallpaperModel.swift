@@ -5,6 +5,7 @@ import WallpaperCore
 struct WallpaperSource: Identifiable, Equatable {
     let id: UInt32
     let displayName: String
+    let file: URL
     let image: Wallpaper
     let showsDisplayName: Bool
 
@@ -112,6 +113,7 @@ final class WallpaperModel {
     private let loginItems: any LoginItemManaging
     private let stateURL: URL
     private let imageDirectory: URL
+    private let saveDirectory: URL
     private let now: @MainActor () -> Date
     private var state: SavedState
     @ObservationIgnored private var automaticScheduler: AutomaticScheduler?
@@ -125,11 +127,14 @@ final class WallpaperModel {
          downloader: (any WallpaperDownloading)? = nil,
          desktop: (any DesktopApplying)? = nil,
          loginItems: (any LoginItemManaging)? = nil,
+         saveDirectory: URL? = nil,
          now: @escaping @MainActor () -> Date = Date.init) {
         let base = directory ?? FileManager.default.urls(for: .applicationSupportDirectory,
             in: .userDomainMask)[0].appendingPathComponent("DayGhibli", isDirectory: true)
         self.stateURL = base.appendingPathComponent("state.json")
         self.imageDirectory = base.appendingPathComponent("Wallpapers")
+        self.saveDirectory = saveDirectory ?? FileManager.default.urls(for: .desktopDirectory,
+            in: .userDomainMask)[0]
         self.downloader = downloader ?? ImageStore(directory: imageDirectory)
         self.desktop = desktop ?? DesktopController()
         self.loginItems = loginItems ?? LoginItemController()
@@ -192,7 +197,7 @@ final class WallpaperModel {
             guard let file = files[displayID], let image = wallpaper(for: file) else { return nil }
             let name = names[index]
             let displayName = names.filter { $0 == name }.count > 1 ? "\(name) (\(index + 1))" : name
-            return WallpaperSource(id: displayID, displayName: displayName, image: image,
+            return WallpaperSource(id: displayID, displayName: displayName, file: file, image: image,
                                    showsDisplayName: displayIDs.count > 1)
         }
     }
@@ -363,6 +368,60 @@ final class WallpaperModel {
         }
     }
 
+    // Copies the files macOS is currently displaying, not the cache: the cache
+    // keeps only the current and previous image and prunes them on every change.
+    @discardableResult
+    func saveCurrentToDesktop() -> [URL] {
+        guard !isBusy else { return [] }
+        errorMessage = nil
+        guard !currentWallpaperSources.isEmpty else {
+            errorMessage = "保存失败：当前桌面没有可保存的壁纸图片。"
+            return []
+        }
+        do {
+            try FileManager.default.createDirectory(at: saveDirectory, withIntermediateDirectories: true)
+            var sources: Set<URL> = []
+            var saved: [URL] = []
+            for source in currentWallpaperSources {
+                let file = source.file.standardizedFileURL.resolvingSymlinksInPath()
+                guard source.file.isFileURL, sources.insert(file).inserted,
+                      FileManager.default.fileExists(atPath: file.path) else { continue }
+                let destination = saveDirectory
+                    .appendingPathComponent(source.image.url.lastPathComponent)
+                guard destination.standardizedFileURL.resolvingSymlinksInPath() != file else {
+                    // The displayed wallpaper already is the desktop copy.
+                    saved.append(destination)
+                    continue
+                }
+                try Self.copy(file, to: destination)
+                saved.append(destination)
+            }
+            guard !saved.isEmpty else { throw SaveError.noImageFile }
+            return saved
+        } catch {
+            errorMessage = "保存到桌面失败：\(error.localizedDescription)"
+            return []
+        }
+    }
+
+    // Replaces an existing export in one step so a failed copy cannot leave a
+    // truncated image on the desktop or delete the previous export.
+    private static func copy(_ source: URL, to destination: URL) throws {
+        let temporary = destination.deletingLastPathComponent()
+            .appendingPathComponent(".dayghibli-\(UUID().uuidString)")
+        try FileManager.default.copyItem(at: source, to: temporary)
+        do {
+            if FileManager.default.fileExists(atPath: destination.path) {
+                _ = try FileManager.default.replaceItemAt(destination, withItemAt: temporary)
+            } else {
+                try FileManager.default.moveItem(at: temporary, to: destination)
+            }
+        } catch {
+            try? FileManager.default.removeItem(at: temporary)
+            throw error
+        }
+    }
+
     func cleanUpImages() async {
         guard !isBusy else { return }
         isBusy = true
@@ -458,4 +517,9 @@ final class WallpaperModel {
 private enum SelectionError: LocalizedError {
     case insufficientImages
     var errorDescription: String? { "当前作品的图片不足，请选择其他作品。" }
+}
+
+private enum SaveError: LocalizedError {
+    case noImageFile
+    var errorDescription: String? { "壁纸文件不存在，请重新点击换图后再保存。" }
 }
