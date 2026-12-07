@@ -6,6 +6,32 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>每日吉卜力</title>
         <item>
+            <title>0.7.0</title>
+            <pubDate>Mon, 07 Dec 2026 14:54:36 +0800</pubDate>
+            <link>https://github.com/Rabithua/DayGhibli</link>
+            <sparkle:version>14</sparkle:version>
+            <sparkle:shortVersionString>0.7.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>body{font-family:-apple-system,sans-serif;font-size:13px;line-height:1.5;margin:0}</style>
+</head>
+<body>
+<h2>每日吉卜力 0.7.0</h2>
+<ul>
+<li>新增「保存壁纸到桌面」：把正在显示的壁纸按官网原文件名复制到桌面，并在访达中选中</li>
+<li>多屏时每块屏幕正在显示的图各存一份；重复保存只覆盖同名文件，不会堆出副本</li>
+<li>桌面上的复制件不受缓存清理影响；当前桌面没有可保存的吉卜力图时菜单项不可用</li>
+</ul>
+</body>
+</html>
+]]></description>
+            <enclosure url="https://github.com/Rabithua/DayGhibli/releases/download/v0.7.0/DayGhibli-0.7.0-arm64.zip" length="2504652" type="application/octet-stream" sparkle:edSignature="y8WqR/BWuU3GkN7N5S7WGpXvlx9dE6BMf3FvMhRdCww3jkKCpDyetHP17CNReMoRdny4AeRSqnZDm4qwN1I/Bw=="/>
+        </item>
+        <item>
             <title>0.6.2</title>
             <pubDate>Thu, 19 Nov 2026 13:48:26 +0800</pubDate>
             <link>https://github.com/Rabithua/DayGhibli</link>
@@ -28,7 +54,7 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 </body>
 </html>
 ]]></description>
-            <enclosure url="https://github.com/Rabithua/DayGhibli/releases/download/v0.6.2/DayGhibli-0.6.2-arm64.zip" length="2501080" type="application/octet-stream" sparkle:edSignature="/P1BMnMmDTJENGk2oS7nt/7YvWWPhDl0bxFq+Ii6Pd5ia08rWBIE4n3df1U4FbCn0slHZxw0w1U4VvjafGuEBA=="/>
+            <enclosure url="https://github.com/Rabithua/DayGhibli/releases/download/v0.7.0/DayGhibli-0.6.2-arm64.zip" length="2501080" type="application/octet-stream" sparkle:edSignature="/P1BMnMmDTJENGk2oS7nt/7YvWWPhDl0bxFq+Ii6Pd5ia08rWBIE4n3df1U4FbCn0slHZxw0w1U4VvjafGuEBA=="/>
         </item>
         <item>
             <title>0.6.1</title>
@@ -53,37 +79,11 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 </body>
 </html>
 ]]></description>
-            <enclosure url="https://github.com/Rabithua/DayGhibli/releases/download/v0.6.1/DayGhibli-0.6.1-arm64.zip" length="2500991" type="application/octet-stream" sparkle:edSignature="KqfW6nfH7vUIrWXphixs/uwpWPYHF/IG5LSCC5Aujkmr25D1dnXgJXPWGxyE7rfGFI4o+Na/kCuy+wl4u1BvDw=="/>
-        </item>
-        <item>
-            <title>0.6.0</title>
-            <pubDate>Tue, 17 Nov 2026 15:13:12 +0800</pubDate>
-            <link>https://github.com/Rabithua/DayGhibli</link>
-            <sparkle:version>11</sparkle:version>
-            <sparkle:shortVersionString>0.6.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<style>body{font-family:-apple-system,sans-serif;font-size:13px;line-height:1.5;margin:0}</style>
-</head>
-<body>
-<h2>每日吉卜力 0.6.0</h2>
-<ul>
-<li>全新应用图标：吉卜力壁纸撕纸贴纸</li>
-<li>全新菜单栏图标：龙猫头剪影，自动适配深浅色菜单栏</li>
-<li>图标资产与可复现生成脚本入库（scripts/make-icons.sh）</li>
-</ul>
-</body>
-</html>
-]]></description>
-            <enclosure url="https://github.com/Rabithua/DayGhibli/releases/download/v0.6.0/DayGhibli-0.6.0-arm64.zip" length="1750177" type="application/octet-stream" sparkle:edSignature="vJTTeG1gYj+W1YFOBAqZXHfL2DA9HVwbb1Smc/d3Eh1LulvprvzvD2Bc8OGdHX6THjUXO0+NqejvdyVn6B0iBQ=="/>
+            <enclosure url="https://github.com/Rabithua/DayGhibli/releases/download/v0.7.0/DayGhibli-0.6.1-arm64.zip" length="2500991" type="application/octet-stream" sparkle:edSignature="KqfW6nfH7vUIrWXphixs/uwpWPYHF/IG5LSCC5Aujkmr25D1dnXgJXPWGxyE7rfGFI4o+Na/kCuy+wl4u1BvDw=="/>
         </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: VxMdxnVpFYjYHMDJFIMVZr6RMVW4cb1mq/w5odqOgbIONtfmGljvJCF0oI/GYEWurM4fIXBfS3osy8N7tbVWAw==
-length: 4232
+edSignature: QUQdzVfx8y993/pfc54qidA+o5+1Muypx8HtcLvt8yJ8UfJ5KbrXRaRDodZartd6TRTwNTE4LuAf6kF53GB3Cw==
+length: 4382
 -->
